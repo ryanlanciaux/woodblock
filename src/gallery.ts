@@ -1,32 +1,34 @@
+import type {View} from 'effect/ui'
+type Entry=Info&{id:string,day:string,number:number,checksums:Record<string,string>,daily:string}
 import fs from 'node:fs'
 import {createServer} from 'node:http'
 import {randomUUID} from 'node:crypto'
 import {Effect,Schema} from 'effect'
 import {Html,HtmlServer} from 'effect/ui/html'
-import {editions,file,read,save,root,hash,log} from './store.ts'
+import {type Info,editions,file,read,save,root,hash,log} from './store.ts'
 
 const esc=(s:string)=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const collection=(s:string)=>'collection-'+hash(s).slice(0,12)+'.html'
-const num=(e:any)=>String(e.number).padStart(4,'0')
-const date=(e:any)=>new Date(e.day+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})
+const num=(e:Entry)=>String(e.number).padStart(4,'0')
+const date=(e:Entry)=>new Date(e.day+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})
 export async function publish(){
- const all=editions(),site='sites/'+randomUUID(),collections=[...new Set<string>(all.map(e=>e.collection).filter(Boolean))]
+ const all:Entry[]=editions(),site='sites/'+randomUUID(),collections=[...new Set<string>(all.map(e=>e.collection).filter(Boolean))]
  fs.mkdirSync(file(site))
  save(site+'/style.css',fs.readFileSync(root+'/src/style.css'))
- async function page(name:string,title:string,content:(h:Html.H<never>)=>any){
+ async function page(name:string,title:string,content:(h:Html.H<never>)=>View.Content<never>){
  const App=Html.component({name:'Catalogue',model:Schema.Struct({}),message:Schema.Never}).make({
  init:()=>({}),update:$=>$.model,
  view:h=>h.div(h.header(h.a.class('brand').attr('href','index.html').children('Small Press'),h.nav(h.a.attr('href','archive.html').children('Archive'),h.a.attr('href','about.html').children('About'))),
  h.main(content(h)),h.footer(h.span('Small Press'),h.span('Monochrome editions  /  250 × 122')))})
- const {html}=await Effect.runPromise(HtmlServer.renderToHtml(App,{}) as Effect.Effect<{html:string}>)
+ const {html}=await Effect.runPromise(HtmlServer.renderToHtml(App,{}))
  if(!html.includes('</main>'))throw Error('Gallery render failed')
  save(site+'/'+name,'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+' · Small Press</title><link rel="stylesheet" href="style.css"><body>'+html+'</body></html>')
  }
  function layouts(h:Html.H<never>){
  const link=(href:string,label:string)=>h.a.attr('href',href).children(label)
- const image=(e:any)=>h.a.class('print').attr('href',e.id+'.html').children(h.img.attr('src',e.id+'/artwork.png').attr('alt',e.title))
- const grid=(items:any[])=>h.section.class('grid').children(...items.map(e=>h.article(image(e),h.div.class('legend').children(h.small(num(e)),link(e.id+'.html',e.title)))))
- const feature=(e:any,detail=false)=>h.section.class('feature').children(image(e),h.article(h.small('Nº '+num(e)+'   /   '+date(e)),h.h1(e.title),h.p(e.commentary),detail?h.em(e.inspiration):link(e.id+'.html','View edition ↗')))
+ const image=(e:Entry)=>h.a.class('print').attr('href',e.id+'.html').children(h.img.attr('src',e.id+'/artwork.png').attr('alt',e.title))
+ const grid=(items:Entry[])=>h.section.class('grid').children(...items.map(e=>h.article(image(e),h.div.class('legend').children(h.small(num(e)),link(e.id+'.html',e.title)))))
+ const feature=(e:Entry,detail=false)=>h.section.class('feature').children(image(e),h.article(h.small('Nº '+num(e)+'   /   '+date(e)),h.h1(e.title),h.p(e.commentary),detail?h.em(e.inspiration):link(e.id+'.html','View edition ↗')))
  return {grid,feature,link}
  }
  await page('index.html','Today',h=>{

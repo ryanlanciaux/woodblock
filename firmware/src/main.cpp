@@ -18,11 +18,13 @@ void setup(){
   Serial.begin(115200);
   Serial.setTimeout(1000);
   memory.begin("press",false);
+  Platform::VExtOn(); delay(80); pinMode(7,INPUT); Platform::toggleResetPin(); delay(150);
   panel.setRotation(1);
 }
 void loop(){
   if(!Serial.available()){
     if(millis()-lastBeacon>700){
+      Serial.printf("IDLE %d\n",digitalRead(7));
       Serial.printf("PRESS/1 %d %d MSB1 " DRIVER " %s\n",panel.width(),panel.height(),memory.getString("crc","-").c_str());
       lastBeacon=millis();
     }
@@ -56,7 +58,9 @@ void loop(){
     panel.clearMemory();
     for(int y=0;y<H;y++) for(int x=0;x<W;x++)
       panel.drawPixel(x,y,(frame[y*stride+x/8]&(128>>(x%8)))?BLACK:WHITE);
+    auto began=millis();
     panel.update();
+    if(millis()-began<500){Serial.println("ERR BUSY");return;}
     memory.putString("crc",tag);
   }
   Serial.printf("OK %s\n",tag);

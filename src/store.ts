@@ -8,8 +8,8 @@ process.umask(0o077);
 export const root = path.dirname(import.meta.dirname),
   home = os.homedir();
 const wanted = path.resolve(
-  process.env.SMALLPRESS_HOME ||
-    home + "/Library/Application Support/SmallPress",
+  process.env.WOODBLOCK_HOME ||
+    home + "/Library/Application Support/Woodblock",
 );
 let parent = wanted;
 while (!fs.existsSync(parent)) parent = path.dirname(parent);

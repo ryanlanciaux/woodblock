@@ -1,4 +1,4 @@
-# Small Press
+# Woodblock
 
 A morning print for a sheet of electronic paper. The artist writes TypeScript with Effect, pulls two proofs and critiques both before the studio editions the work. The [manifesto](artist/MANIFESTO.md) and [drawing guide](artist/SDK_GUIDE.md) are part of every session.
 
@@ -7,56 +7,56 @@ A morning print for a sheet of electronic paper. The artist writes TypeScript wi
 Open [the catalogue](http://127.0.0.1:5178/) on the host. The most recent print leads the gallery. Click through for a 1:1 proof, source, downloads and collection links.
 
 ```sh
-smallpress doctor
-smallpress status
-smallpress generate --preview
-smallpress generate
-smallpress archive list
-smallpress display <edition-id>
-smallpress display latest
-smallpress device info
-smallpress device test
-smallpress device sync
-smallpress gallery export
-smallpress archive backup
-smallpress logs
+woodblock doctor
+woodblock status
+woodblock generate --preview
+woodblock generate
+woodblock archive list
+woodblock display <edition-id>
+woodblock display latest
+woodblock device info
+woodblock device test
+woodblock device sync
+woodblock gallery export
+woodblock archive backup
+woodblock logs
 ```
 
-Use an actual ID from the list in place of the angle brackets. Generate makes an additional edition even on days with a morning print. Preview runs the creative process and saves a sketch privately. Displaying an earlier print holds that choice until a new edition arrives or you run device sync. The diagnostic replaces the image temporarily. To replay source without publishing, run `smallpress render /path/to/artwork.ts 1234` with the seed from metadata.
+Use an actual ID from the list in place of the angle brackets. Generate makes an additional edition even on days with a morning print. Preview runs the creative process and saves a sketch privately. Displaying an earlier print holds that choice until a new edition arrives or you run device sync. The diagnostic replaces the image temporarily. To replay source without publishing, run `woodblock render /path/to/artwork.ts 1234` with the seed from metadata.
 
 ## Installation on Arch Linux
 
-Use Node 24, pnpm 12, Git, Python with venv, systemd user services, util-linux flock, tar and the Codex CLI. Run from a local checkout with a commit. The installer writes a launcher into ~/.local/bin and a private PlatformIO Python environment into ~/.local/share/smallpress-pio. Put ~/.local/bin on PATH. Run `codex login status` or sign in interactively with `codex login`. The ChatGPT account needs available Codex usage and image support. The artist passes no API key.
+Use Node 24, pnpm 12, Git, Python with venv, systemd user services, util-linux flock, tar and the Codex CLI. Run from a local checkout with a commit. The installer writes a launcher into ~/.local/bin and a private PlatformIO Python environment into ~/.local/share/woodblock-pio. Put ~/.local/bin on PATH. Run `codex login status` or sign in interactively with `codex login`. The ChatGPT account needs available Codex usage and image support. The artist passes no API key.
 
 ```sh
 ./scripts/install.sh
-smallpress device info
-smallpress schedule install
-smallpress schedule status
-smallpress schedule run
+woodblock device info
+woodblock schedule install
+woodblock schedule status
+woodblock schedule run
 ```
 
-Only flash on first setup or to change firmware. Read [the hardware notes](docs/HARDWARE.md) first. Without a board the archive and website still work. The test trigger above can make a real edition. Use `smallpress gallery serve` for a foreground preview only when the installed gallery service is stopped. Reinstall the launcher and schedule after moving the repository or replacing the pinned Node installation.
+Only flash on first setup or to change firmware. Read [the hardware notes](docs/HARDWARE.md) first. Without a board the archive and website still work. The test trigger above can make a real edition. Use `woodblock gallery serve` for a foreground preview only when the installed gallery service is stopped. Reinstall the launcher and schedule after moving the repository or replacing the pinned Node installation.
 
 ## Clock and recovery
 
 This host runs Linux on Mac hardware. The user timer uses local calendar time at 05:00 including DST. Persistent catch-up runs once on return after missed days, using the current date. An early catch-up occupies that date's morning slot. Sleep delays printing until wake. Leave the machine powered and awake for exact timing. User lingering allows the user manager to run after logout and boot. An encrypted boot volume still needs unlocking after a cold boot. No wake alarms or power settings are changed.
 
 ```sh
-smallpress schedule status
-systemctl --user list-timers 'smallpress*'
-journalctl --user -u smallpress.service -n 40
-smallpress schedule run
-systemctl --user disable --now smallpress.timer
-systemctl --user enable --now smallpress.timer
-smallpress schedule uninstall
+woodblock schedule status
+systemctl --user list-timers 'woodblock*'
+journalctl --user -u woodblock.service -n 40
+woodblock schedule run
+systemctl --user disable --now woodblock.timer
+systemctl --user enable --now woodblock.timer
+woodblock schedule uninstall
 ```
 
 Uninstall removes the three services and both timers, including gallery and reconnect. Disabling just the daily timer keeps the other two functions. The service times out after 28 minutes, uses a 1400M memory ceiling, and takes an exclusive file lock. The scheduled day key lives in each completed edition. An interrupted process releases the lock. A new trigger skips a completed day. After a failure inspect logs, fix authentication or connectivity, and trigger again or wait for tomorrow. A separate three-minute timer checks the gallery and USB. It does not invoke the artist.
 
 ## Studio records
 
-The default root is `~/Library/Application Support/SmallPress/`. Set SMALLPRESS_HOME to a dedicated absolute directory outside Git before installation to change it. Move existing data while services are stopped, retain the gallery symlink, then reinstall. The studio refuses paths under Git and linked runtime subdirectories. Never point it at an existing personal folder. Local configuration lives in config/studio.json. All keys are optional.
+The default root is `~/Library/Application Support/Woodblock/`. Set WOODBLOCK_HOME to a dedicated absolute directory outside Git before installation to change it. Move existing data while services are stopped, retain the gallery symlink, then reinstall. The studio refuses paths under Git and linked runtime subdirectories. Never point it at an existing personal folder. Local configuration lives in config/studio.json. All keys are optional.
 
 ```json
 {
@@ -70,7 +70,7 @@ Set model to a supported vision-capable Codex model ID, codex to the absolute ex
 
 Each editions/ directory contains a standalone script, SVG, 3000 × 1464 PNG, binary-tone display PNG, packed frame and metadata. Recreate the recorded Git revision with pnpm install --frozen-lockfile and the recorded Node version. Compare SHA-256 values after replay. Private sketches hold the draft, review and any rejected candidates. The artist receives recent journal text, technique notes, experiments, collections, three previews and five recent titles. Add short Markdown notes in artist/collections or artist/techniques. Drafts should inline any reused logic.
 
-The static site is the **contents** of gallery/ (a symlink that switches to a completed snapshot). Copy with `cp -RL "$HOME/Library/Application Support/SmallPress/gallery/." /path/to/empty-directory/`. All links are relative. Open index.html directly or serve at any prefix. No JavaScript, API, external fonts or deployment is required. Review public source and metadata before sharing. Do not publish the data root. Current and previous managed snapshots are retained. logs/ and tmp/ can contain prompts and private replies. Inspect disk use periodically. Clear obsolete temporary files only while stopped.
+The static site is the **contents** of gallery/ (a symlink that switches to a completed snapshot). Copy with `cp -RL "$HOME/Library/Application Support/Woodblock/gallery/." /path/to/empty-directory/`. All links are relative. Open index.html directly or serve at any prefix. No JavaScript, API, external fonts or deployment is required. Review public source and metadata before sharing. Do not publish the data root. Current and previous managed snapshots are retained. logs/ and tmp/ can contain prompts and private replies. Inspect disk use periodically. Clear obsolete temporary files only while stopped.
 
 Backup writes an atomic compressed tarball into backups/ with editions, artist, config and state. Copy it off the host for disaster recovery. Restore into an empty dedicated root with services stopped, review config, rebuild the gallery and run device sync. Firmware dumps may contain private device data. They stay separate from the collection.
 

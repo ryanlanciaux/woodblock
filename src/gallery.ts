@@ -53,7 +53,7 @@ export async function publish() {
             h.a
               .class("brand")
               .attr("href", "index.html")
-              .children("Small Press"),
+              .children("Woodblock"),
             h.nav(
               h.a.attr("href", "archive.html").children("Archive"),
               h.a.attr("href", "about.html").children("About"),
@@ -61,7 +61,7 @@ export async function publish() {
           ),
           h.main(content(h)),
           h.footer(
-            h.span("Small Press"),
+            h.span("Woodblock"),
             h.span("Monochrome editions  /  250 × 122"),
           ),
         ),
@@ -72,7 +72,7 @@ export async function publish() {
       site + "/" + name,
       '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' +
         esc(title) +
-        ' · Small Press</title><link rel="stylesheet" href="style.css"><body>' +
+        ' · Woodblock</title><link rel="stylesheet" href="style.css"><body>' +
         html +
         "</body></html>",
     );

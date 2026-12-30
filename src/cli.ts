@@ -21,7 +21,7 @@ import { render } from "./render.ts";
 import { diagnostic } from "./testframe.ts";
 import { serve, publish } from "./gallery.ts";
 const [command = "status", action = "", value = ""] = process.argv.slice(2);
-const pio = home + "/.local/share/smallpress-pio/bin/pio";
+const pio = home + "/.local/share/woodblock-pio/bin/pio";
 const run = (cmd: string, args: string[]) =>
   execFileSync(cmd, args, { stdio: "inherit" });
 function lock() {

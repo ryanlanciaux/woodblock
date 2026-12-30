@@ -5,7 +5,7 @@ import os from "node:os";
 import { spawnSync } from "node:child_process";
 import { PNG } from "pngjs";
 import { pack, render } from "../src/render.ts";
-process.env.SMALLPRESS_HOME = fs.mkdtempSync(os.tmpdir() + "/press test ");
+process.env.WOODBLOCK_HOME = fs.mkdtempSync(os.tmpdir() + "/press test ");
 const { file, archive, editions, proof, read, load } =
   await import("../src/store.ts");
 const { generate } = await import("../src/artist.ts");
@@ -59,7 +59,7 @@ test("reject host access, malformed SVG and runaway guest", () => {
 });
 test("refuse data under repository even before creation", () => {
   const r = spawnSync(process.execPath, ["src/cli.ts", "archive", "list"], {
-    env: { ...process.env, SMALLPRESS_HOME: "./misplaced" },
+    env: { ...process.env, WOODBLOCK_HOME: "./misplaced" },
   });
   assert.match(r.stderr.toString(), /outside Git/);
   assert.equal(fs.existsSync("misplaced"), false);
@@ -101,5 +101,5 @@ test("critique receives both proofs, rejection cannot publish, archive survives 
   assert.equal(editions().length, 1);
 });
 test.after(() =>
-  fs.rmSync(process.env.SMALLPRESS_HOME!, { recursive: true, force: true }),
+  fs.rmSync(process.env.WOODBLOCK_HOME!, { recursive: true, force: true }),
 );

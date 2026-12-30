@@ -1,4 +1,4 @@
-# Small Press
+# Woodblock
 ## Platform
 Web. A private independent catalogue for looking at a new sheet in the morning, revisiting collections and downloading editions.
 ## Direction

@@ -9,14 +9,14 @@ On this installation the LCMEN2R13EFC1 driver for V1.1 stalled in refresh. The p
 Use a data cable and confirm the intended serial port and user access (uucp on Arch). Close other monitors. Back up any existing firmware first. Disconnect unrelated USB serial devices. Flash bypasses the studio handshake because a fresh board cannot speak the protocol.
 
 ```sh
-~/.local/share/smallpress-pio/bin/pio run -d firmware
-smallpress device flash newer
-smallpress device info
-smallpress device test
-smallpress device sync
+~/.local/share/woodblock-pio/bin/pio run -d firmware
+woodblock device flash newer
+woodblock device info
+woodblock device test
+woodblock device sync
 ```
 
-The alternate target `smallpress device flash paper` is for original V1.1 panels with the opposite BUSY polarity. Avoid it on the commissioned unit. A stalled driver may need a reset or a corrected flash. PlatformIO uses the Heltec WiFi LoRa 32 V3 board definition with WIRELESS_PAPER as prescribed by the display library. Wi-Fi and LoRa are unused.
+The alternate target `woodblock device flash paper` is for original V1.1 panels with the opposite BUSY polarity. Avoid it on the commissioned unit. A stalled driver may need a reset or a corrected flash. PlatformIO uses the Heltec WiFi LoRa 32 V3 board definition with WIRELESS_PAPER as prescribed by the display library. Wi-Fi and LoRa are unused.
 
 ## Wire format
 

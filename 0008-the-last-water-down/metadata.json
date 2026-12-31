@@ -1,0 +1,39 @@
+{
+  "title": "The Last Water Down",
+  "commentary": "A whale lifts its tail. For a moment the water holds the breadth of the animal. Then the curtain parts, and the sea below takes up the falling strokes in short horizontal runs.",
+  "inspiration": "Water pouring off the edge of a blade, the weight of an uncut relief block, and the narrow interval of daylight beneath a lifting hull.",
+  "tags": [
+    "whale",
+    "flukes",
+    "water",
+    "relief print",
+    "negative space"
+  ],
+  "collection": "Soundings",
+  "techniques": [
+    "Continuous scalloped boundary",
+    "Unequal runoff intervals",
+    "Tapered incisions",
+    "Broken horizontal reflections"
+  ],
+  "seed": 83147,
+  "id": "0008-the-last-water-down",
+  "number": 8,
+  "day": "2026-12-31",
+  "checksums": {
+    "artwork.ts": "8aa3a882a8f74e0f9b4cdec7846a170cfcaa50d087fbd7c802b4905357f9a0d9",
+    "artwork.svg": "510735ef47ad99e275ada93456b51f72bc1808758a269aceb78b561ec4a412fd",
+    "artwork.png": "89b5ab8510cc0685772fdee0fba40a9b2b6b5c50963d01aa4689140b295c34b2",
+    "display.png": "30a23b07e6aba9eab2b2b0d02a1fcf3f59e7ad1809f052e22241ce41d8bec652",
+    "display.bin": "68a0c12f3efa6f47e763274da7f723f9721d20bc2db7eefd4e09b950d294d805"
+  },
+  "display": [
+    250,
+    122
+  ],
+  "print": [
+    3000,
+    1464
+  ],
+  "sdk": "1.0"
+}

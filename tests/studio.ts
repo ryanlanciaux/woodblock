@@ -91,7 +91,14 @@ test("critique receives both proofs, rejection cannot publish, archive survives 
   );
   await publish();
   const page = read("gallery/" + id + ".html");
-  assert.match(page, /Test &lt;print&gt;/);
+  for (const html of [read("gallery/index.html"), page]) {
+    const feature = html.match(
+      /<section class="feature">(.*?)<\/section>/s,
+    )?.[1];
+    assert.ok(feature);
+    assert.match(feature, /<img /);
+    assert.equal(feature.replace(/<[^>]+>/g, ""), "Test &lt;print&gt;");
+  }
   assert.equal(load("state/gallery.json").count, 1);
   assert.equal(read("gallery/index.html").includes(file("")), false);
   assert.equal(fs.existsSync(file("gallery/artist")), false);

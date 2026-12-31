@@ -20,13 +20,6 @@ const esc = (s: string) =>
   s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 const collection = (s: string) =>
   "collection-" + hash(s).slice(0, 12) + ".html";
-const num = (e: Entry) => String(e.number).padStart(4, "0");
-const date = (e: Entry) =>
-  new Date(e.day + "T12:00:00").toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
 export async function publish() {
   const all: Entry[] = editions(),
     site = "sites/" + randomUUID(),
@@ -50,10 +43,7 @@ export async function publish() {
       view: (h) =>
         h.div(
           h.header(
-            h.a
-              .class("brand")
-              .attr("href", "index.html")
-              .children("Woodblock"),
+            h.a.class("brand").attr("href", "index.html").children("Woodblock"),
             h.nav(
               h.a.attr("href", "archive.html").children("Archive"),
               h.a.attr("href", "about.html").children("About"),
@@ -94,9 +84,7 @@ export async function publish() {
           ...items.map((e) =>
             h.article(
               image(e),
-              h.div
-                .class("legend")
-                .children(h.small(num(e)), link(e.id + ".html", e.title)),
+              h.div.class("legend").children(link(e.id + ".html", e.title)),
             ),
           ),
         );
@@ -105,14 +93,7 @@ export async function publish() {
         .class("feature")
         .children(
           image(e, detail),
-          h.article(
-            h.small("Nº " + num(e) + "   /   " + date(e)),
-            h.h1(e.title),
-            h.p(e.commentary),
-            detail
-              ? h.em(e.inspiration)
-              : link(e.id + ".html", "View edition ↗"),
-          ),
+          h.h1(detail ? e.title : link(e.id + ".html", e.title)),
         );
     return { grid, feature, link };
   }

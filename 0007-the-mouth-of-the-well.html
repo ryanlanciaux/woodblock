@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Mouth of the Well · Woodblock</title><link rel="stylesheet" href="style.css"><body><!--[/Catalogue--><div><header><a class="brand" href="index.html">Woodblock</a><nav><a href="archive.html">Archive</a><a href="about.html">About</a></nav></header><main><div><section class="feature"><a class="print" href="0007-the-mouth-of-the-well/artwork.png"><img src="0007-the-mouth-of-the-well/artwork.png" alt="The Mouth of the Well"></a><article><small>Nº 0007   /   30 December 2026</small><h1>The Mouth of the Well</h1><p>An opening left untouched in the paper draws a much larger body of ink down after it. The cuts crowd against the near lip and travel a long way round the far wall.</p><em>The foreshortened mouth of a deep vessel, the changing pressure of a round gouge, and the broad unworked blacks of a relief print.</em></article></section><section class="notes"><div><small>Device proof  /  1:1</small><img class="native" src="0007-the-mouth-of-the-well/display.png" alt="The Mouth of the Well at native resolution"></div><div><small>Process</small><p>Eccentric nested contours · Variable-width gouging · Interrupted elliptical cuts</p><a href="collection-07e7305c5340.html">Hollow</a></div><div><small>Download</small><nav><a download href="0007-the-mouth-of-the-well/artwork.png">PNG</a><a download href="0007-the-mouth-of-the-well/artwork.svg">SVG</a><a href="0007-the-mouth-of-the-well/metadata.json">Metadata</a></nav></div></section><details><summary>Drawing program</summary><pre><code>const cos=Math.cos, sin=Math.sin, pow=Math.pow, abs=Math.abs
+const signed=(v:number,p:number)=&gt;Math.sign(v)*pow(abs(v),p)
+const turn=-.205
+const point=(k:number,t:number):[number,number]=&gt;{
+  const a=33.5+6.85*k
+  const b=22.4+4.88*k
+  const u=signed(cos(t),.91)
+  const v=signed(sin(t),.91)
+  const x=3.12*k+a*u+(.105*a)*v+.052*a*v*v
+  const y=1.12*k+b*v*(1+.115*u)
+  return [78+x*cos(turn)-y*sin(turn),47+x*sin(turn)+y*cos(turn)]
+}
+const lip=()=&gt;Effect.sync(()=&gt;{
+  const p:[number,number][]=[]
+  for(let j=0;j&lt;320;j++){
+    const t=TAU*j/320
+    const q=point(0,t)
+    const r=.22*sin(5*t+.4)+.13*sin(11*t)
+    p.push([q[0]+r*cos(t),q[1]+r*sin(t)])
+  }
+  polygon(p,paper)
+})
+const gouge=(k:number,start:number,end:number,factor:number)=&gt;Effect.sync(()=&gt;{
+  const outer:[number,number][]=[],inner:[number,number][]=[]
+  const n=Math.ceil((end-start)*(42+k*3.2))
+  const phase=rand(0,TAU)
+  const pressure=rand(.94,1.06)
+  for(let j=0;j&lt;=n;j++){
+    const s=j/n,t=start+(end-start)*s
+    const q=point(k,t),l=point(k,t-.002),r=point(k,t+.002)
+    const dx=r[0]-l[0],dy=r[1]-l[1]
+    const len=Math.sqrt(dx*dx+dy*dy)
+    const nx=dy/len,ny=-dx/len
+    const light=.5+.5*cos(t+.42)
+    const width=(1.65+2.7*pow(light,1.8)+.34*sin(t*2-.8))
+    const entry=Math.min(1,s*(end-start)*5.1)
+    const exit=Math.min(1,(1-s)*(end-start)*3.7)
+    const taper=pow(entry*exit,.72)
+    const wobble=.17*sin(7*t+phase)+.105*sin(17*t-k)+.07*sin(29*t+phase)
+    const h=.5*width*pressure*factor*taper*(1+.052*sin(5*t+phase))
+    outer.push([q[0]+nx*(wobble+h),q[1]+ny*(wobble+h)])
+    inner.push([q[0]+nx*(wobble-h),q[1]+ny*(wobble-h)])
+  }
+  polygon(outer.concat(inner.reverse()),paper)
+})
+Effect.runSync(Effect.gen(function*(){
+  yield* Effect.sync(()=&gt;rect(0,0,W,H,ink))
+  yield* lip()
+  for(let k=1;k&lt;=22;k++){
+    const a=2.48+.036*k+.075*sin(.64*k)
+    const b=TAU+1.98-.062*k+.095*sin(.51*k+.3)
+    if(k===4||k===5||k===6){
+      const joint=5.65+.065*(k-4)
+      yield* gouge(k,a,joint-.038,1)
+      yield* gouge(k,joint+.036,b,1)
+    }else{
+      yield* gouge(k,a,b,k===1?.82:1)
+    }
+  }
+  yield* gouge(2.05,2.14,2.37,.84)
+  yield* gouge(3.12,2.05,2.31,.76)
+  yield* gouge(5.08,1.91,2.12,.8)
+}))</code></pre></details><nav><a href="0006-a-slip-along-the-fold.html">← Previous</a></nav></div></main><footer><span>Woodblock</span><span>Monochrome editions  /  250 × 122</span></footer></div><!--]/Catalogue--></body></html>

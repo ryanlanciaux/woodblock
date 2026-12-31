@@ -1,0 +1,38 @@
+{
+  "title": "The Mouth of the Well",
+  "commentary": "An opening left untouched in the paper draws a much larger body of ink down after it. The cuts crowd against the near lip and travel a long way round the far wall.",
+  "inspiration": "The foreshortened mouth of a deep vessel, the changing pressure of a round gouge, and the broad unworked blacks of a relief print.",
+  "tags": [
+    "abstract",
+    "hollow",
+    "negative space",
+    "relief print",
+    "eccentric contours"
+  ],
+  "collection": "Hollow",
+  "techniques": [
+    "Eccentric nested contours",
+    "Variable-width gouging",
+    "Interrupted elliptical cuts"
+  ],
+  "seed": 731904,
+  "id": "0007-the-mouth-of-the-well",
+  "number": 7,
+  "day": "2026-12-30",
+  "checksums": {
+    "artwork.ts": "2437d63291d5859c30f1fdcf73ca32ab571ad2ef7b626d93886adb5aae5e37ed",
+    "artwork.svg": "be301e5225ecc29560b01d338ac180469f117059dd942207c13204cc8469efb6",
+    "artwork.png": "7d19bb48fae3acd0190eb03940760cb94c54a0c94f43bc3600cb790bc14d29be",
+    "display.png": "fc2e8713484c541b540ef8aa29966bba36a93cd3f60a2b59c570af03bfb27467",
+    "display.bin": "a330db67484b281877390bea1ef83d59c5850c2406471c23ee655882445ecbd8"
+  },
+  "display": [
+    250,
+    122
+  ],
+  "print": [
+    3000,
+    1464
+  ],
+  "sdk": "1.0"
+}

@@ -1,0 +1,38 @@
+{
+  "title": "A Slip Along the Fold",
+  "commentary": "A black strip buckles twice across the sheet. Between the two dark faces, ruled cuts open toward the light. A narrow length of the strip has slipped out of register along the lower edge.",
+  "inspiration": "Two sheets of folded stock slipping against each other, the sharp shadow inside a crease, and the changing pressure of a gouge drawn across end grain.",
+  "tags": [
+    "abstract",
+    "fold",
+    "relief print",
+    "geometry",
+    "interrupted planes"
+  ],
+  "collection": "",
+  "techniques": [
+    "interpolated ruling",
+    "tapered cuts",
+    "displaced contours"
+  ],
+  "seed": 648217,
+  "id": "0006-a-slip-along-the-fold",
+  "number": 6,
+  "day": "2026-12-29",
+  "checksums": {
+    "artwork.ts": "90db98557756855afcede45b6a5421fd0a9dc196891471087ac642a0f430200b",
+    "artwork.svg": "dd943085905e9901acec982cefd0cfc2529463ebf81ab5e6b26ce95765bfe746",
+    "artwork.png": "7fe3419430d1ee5088e9cae69f1d4ec0b93ac4045316ab582ca21d2b3480b459",
+    "display.png": "851d15a601ff9a69c1804e8062531172bd7a56b6d152baa5e74fc6ff34bf4387",
+    "display.bin": "fa6e90ba025c5100284acae67a9e7ad2cf7a7b9a7b374fd7f706bee86bae9bac"
+  },
+  "display": [
+    250,
+    122
+  ],
+  "print": [
+    3000,
+    1464
+  ],
+  "sdk": "1.0"
+}
